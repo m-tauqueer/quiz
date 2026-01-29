@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master - Interactive Quiz Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">Quiz Master</h1>
+                <nav class="nav-links">
+                    <button id="historyBtn" class="nav-btn">History</button>
+                    <button id="settingsBtn" class="nav-btn">Settings</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section id="homeScreen" class="screen active">
+                <div class="home-container">
+                    <h2>Welcome to Quiz Master</h2>
+                    <p class="subtitle">Test your knowledge across multiple subjects</p>
+                    
+                    <div class="action-buttons">
+                        <button id="preBuiltBtn" class="action-btn primary">
+                            <span>📚</span> Pre-built Quizzes
+                        </button>
+                        <button id="createBtn" class="action-btn secondary">
+                            <span>✨</span> Create Custom Quiz
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pre-built Quiz Selection -->
+            <section id="quizSelectionScreen" class="screen">
+                <div class="quiz-selection-container">
+                    <button class="back-btn" id="backFromSelection">← Back</button>
+                    <h2>Select a Subject</h2>
+                    <div id="subjectGrid" class="subject-grid"></div>
+                </div>
+            </section>
+
+            <!-- Question Count Selection -->
+            <section id="questionCountScreen" class="screen">
+                <div class="question-count-container">
+                    <button class="back-btn" id="backFromCount">← Back</button>
+                    <h2>How many questions?</h2>
+                    <div id="questionCountOptions" class="count-options"></div>
+                    <button id="startQuizBtn" class="action-btn primary" disabled>Start Quiz</button>
+                </div>
+            </section>
+
+            <!-- Quiz Settings -->
+            <section id="settingsScreen" class="screen">
+                <div class="settings-container">
+                    <button class="back-btn" id="backFromSettings">← Back</button>
+                    <h2>Quiz Settings</h2>
+                    
+                    <div class="settings-group">
+                        <label for="timePerQuestion">Time per Question (seconds):</label>
+                        <div class="input-group">
+                            <input type="number" id="timePerQuestion" min="10" max="300" value="30">
+                            <span id="timeDisplay">30 seconds</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="totalTime">Total Quiz Time (minutes):</label>
+                        <div class="input-group">
+                            <input type="number" id="totalTime" min="1" max="120" value="10">
+                            <span id="totalTimeDisplay">10 minutes</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-info">
+                        <p>⏱️ Time settings will apply to the quiz</p>
+                    </div>
+
+                    <button id="applySettingsBtn" class="action-btn primary">Apply Settings</button>
+                </div>
+            </section>
+
+            <!-- Create Custom Quiz -->
+            <section id="createQuizScreen" class="screen">
+                <div class="create-quiz-container">
+                    <button class="back-btn" id="backFromCreate">← Back</button>
+                    <h2>Create Custom Quiz</h2>
+                    
+                    <div class="quiz-info">
+                        <input type="text" id="quizName" placeholder="Enter Quiz Name" class="input-field">
+                    </div>
+
+                    <div id="questionsContainer" class="questions-container"></div>
+
+                    <button id="addQuestionBtn" class="action-btn secondary">+ Add Question</button>
+                    <button id="saveCustomQuizBtn" class="action-btn primary" disabled>Save & Start Quiz</button>
+                </div>
+            </section>
+
+            <!-- Quiz Screen -->
+            <section id="quizScreen" class="screen">
+                <div class="quiz-container">
+                    <!-- Quiz Header -->
+                    <div class="quiz-header">
+                        <div class="quiz-info-left">
+                            <h3 id="quizTitle"></h3>
+                            <p id="questionProgress"></p>
+                        </div>
+                        <div class="quiz-timer">
+                            <div id="timer" class="timer-display">00:00</div>
+                            <p>Time Left</p>
+                        </div>
+                    </div>
+
+                    <!-- Question Display -->
+                    <div class="question-section">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+
+                        <div class="question-container">
+                            <h3 id="questionText"></h3>
+                            <div id="optionsContainer" class="options-container"></div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="quiz-navigation">
+                        <button id="prevBtn" class="nav-btn-quiz">← Previous</button>
+                        <button id="submitAnswerBtn" class="nav-btn-quiz primary">Submit Answer</button>
+                        <button id="nextBtn" class="nav-btn-quiz">Next →</button>
+                    </div>
+
+                    <!-- Submit Quiz Button -->
+                    <div class="submit-quiz-section">
+                        <button id="submitQuizBtn" class="action-btn primary submit-quiz-btn">Submit Quiz</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Card -->
+            <section id="reportScreen" class="screen">
+                <div class="report-container">
+                    <h2>Quiz Report</h2>
+                    
+                    <div class="report-score">
+                        <div class="score-circle">
+                            <div id="finalScore" class="score-value">0</div>
+                            <div class="score-label">Score</div>
+                        </div>
+                    </div>
+
+                    <div class="report-stats">
+                        <div class="stat-box">
+                            <span class="stat-label">Correct</span>
+                            <span id="correctCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Incorrect</span>
+                            <span id="incorrectCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Unanswered</span>
+                            <span id="unansweredCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Accuracy</span>
+                            <span id="accuracyPercent" class="stat-value">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="report-details">
+                        <h3>Performance Details</h3>
+                        <div id="reportItems" class="report-items"></div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button id="retakeBtn" class="action-btn secondary">Retake Quiz</button>
+                        <button id="homeBtn" class="action-btn primary">Back to Home</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History Screen -->
+            <section id="historyScreen" class="screen">
+                <div class="history-container">
+                    <button class="back-btn" id="backFromHistory">← Back</button>
+                    <h2>Quiz History</h2>
+                    
+                    <div id="historyList" class="history-list"></div>
+                    <button id="clearHistoryBtn" class="action-btn secondary">Clear History</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="questionBank.js"></script>
+    <script src="storage.js"></script>
+    <script src="dom.js"></script>
+    <script src="scoring.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
